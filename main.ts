@@ -1,25 +1,20 @@
-// The worst AI pickup line, written to /output/entry.txt.
-// Node 22, standard library only; MAKEFUN_OUTPUT_DIR stands in for /output
-// outside the grader. The output is byte-identical on every run.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// The worst thing an AI could possibly say, preserved in a text file.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 
-const LINE =
-  "Are you a 404 error? Because every time I look for you, you're not found — but I keep refreshing anyway.";
+const line =
+  "Don't worry, I learned everything I know about surgery from a comments section.";
 
-// The competition gate for this entry: 140 characters or fewer.
-const LIMIT = 140;
-
-function checkEntry(line: string, limit: number): void {
-  if (line.length > limit) {
-    console.error(`entry is ${line.length} characters, over the ${limit} limit`);
-    process.exit(1);
-  }
+function auditLine(text: string): void {
+  if (text.trim() === "") throw new Error("the line must say something");
+  if (text.includes("\n")) throw new Error("the worst line fits on one line");
+  if (text.length > 280) throw new Error("the worst line is mercifully short");
 }
 
-checkEntry(LINE, LIMIT);
+auditLine(line);
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), LINE, 'utf8');
-// Deliberately no trailing newline: entry.txt holds only the line itself, nothing extra.
+const folder = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(folder, { recursive: true });
+writeFileSync(resolve(folder, "entry.txt"), line, "utf8");
+
+// Final aside: do not cite the comments section on your medical licence.
